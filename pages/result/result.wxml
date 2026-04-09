@@ -1,0 +1,185 @@
+<!--pages/result/result.wxml-->
+<view class="container">
+  <!-- 六爻详情 -->
+  <view class="hexagram-detail">
+    <!-- 切换按钮 -->
+    <view class="toggle-buttons" wx:if="{{hexagramData.movingLineCount > 0}}">
+      <button class="toggle-btn {{showOriginal ? 'active' : ''}}" bindtap="toggleHexagram">
+        本卦
+      </button>
+      <button class="toggle-btn {{!showOriginal ? 'active' : ''}}" bindtap="toggleHexagram">
+        变卦
+      </button>
+    </view>
+
+    <!-- 本卦信息 -->
+    <view class="hexagram-info {{showOriginal ? 'show' : 'hide'}}">
+      <view class="info-header">
+        <view class="hexagram-images" wx:if="{{hexagramData.originalHexagram.upperImage}}">
+          <view class="trigram-images">
+            <image src="{{hexagramData.originalHexagram.upperImage}}" mode="widthFix" class="trigram-image upper-trigram"/>
+            <image src="{{hexagramData.originalHexagram.lowerImage}}" mode="widthFix" class="trigram-image lower-trigram"/>
+          </view>
+        </view>
+        <view class="hexagram-title">{{hexagramData.originalHexagram.name}}</view>
+        <view class="hexagram-symbol">{{hexagramData.originalHexagram.symbol}}</view>
+        <view class="fortune-badge" style="background-color: {{hexagramData.originalHexagram.fortuneColor || '#faad14'}}">
+          <text class="fortune-icon">{{hexagramData.originalHexagram.fortuneIcon || '○'}}</text>
+          <text class="fortune-name">{{hexagramData.originalHexagram.fortuneName || '中平'}}</text>
+          <text class="fortune-score" wx:if="{{hexagramData.originalHexagram.fortuneScore}}">({{hexagramData.originalHexagram.fortuneScore}}分)</text>
+        </view>
+      </view>
+
+      <view class="info-content">
+        <view class="content-item">
+          <view class="item-label">卦辞</view>
+          <view class="item-value">{{hexagramData.originalHexagram.meaning}}</view>
+        </view>
+
+        <view class="content-item">
+          <view class="item-label">解释</view>
+          <view class="item-value explanation">{{hexagramData.originalHexagram.explanation}}</view>
+        </view>
+
+        <view class="content-item">
+          <view class="item-label">运势方向</view>
+          <view class="item-value fortune-list">
+            <view class="fortune-item" wx:for="{{hexagramData.originalHexagram.fortune}}" wx:key="index">
+              • {{item}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 变卦信息 -->
+    <view class="hexagram-info {{!showOriginal ? 'show' : 'hide'}}" wx:if="{{hexagramData.movingLineCount > 0}}">
+      <view class="info-header">
+        <view class="hexagram-images" wx:if="{{hexagramData.changedHexagram.upperImage}}">
+          <view class="trigram-images">
+            <image src="{{hexagramData.changedHexagram.upperImage}}" mode="widthFix" class="trigram-image upper-trigram"/>
+            <image src="{{hexagramData.changedHexagram.lowerImage}}" mode="widthFix" class="trigram-image lower-trigram"/>
+          </view>
+        </view>
+        <view class="hexagram-title">{{hexagramData.changedHexagram.name}}</view>
+        <view class="hexagram-symbol">{{hexagramData.changedHexagram.symbol}}</view>
+        <view class="fortune-badge" style="background-color: {{hexagramData.changedHexagram.fortuneColor || '#faad14'}}">
+          <text class="fortune-icon">{{hexagramData.changedHexagram.fortuneIcon || '○'}}</text>
+          <text class="fortune-name">{{hexagramData.changedHexagram.fortuneName || '中平'}}</text>
+          <text class="fortune-score" wx:if="{{hexagramData.changedHexagram.fortuneScore}}">({{hexagramData.changedHexagram.fortuneScore}}分)</text>
+        </view>
+      </view>
+
+      <view class="info-content">
+        <view class="content-item">
+          <view class="item-label">卦辞</view>
+          <view class="item-value">{{hexagramData.changedHexagram.meaning}}</view>
+        </view>
+
+        <view class="content-item">
+          <view class="item-label">解释</view>
+          <view class="item-value explanation">{{hexagramData.changedHexagram.explanation}}</view>
+        </view>
+
+        <view class="content-item">
+          <view class="item-label">运势方向</view>
+          <view class="item-value fortune-list">
+            <view class="fortune-item" wx:for="{{hexagramData.changedHexagram.fortune}}" wx:key="index">
+              • {{item}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 爻位详情 -->
+    <view class="lines-detail">
+      <view class="detail-title">爻位详解</view>
+      <view class="line-detail-item" wx:for="{{hexagramData.lines}}" wx:key="index">
+        <view class="line-detail-header">
+          <view class="line-position">第{{6 - index}}爻（{{liuyaoData.LINE_MEANINGS[6 - index].position}}）</view>
+          <view class="line-type {{item.isMoving ? 'moving' : ''}}">{{item.strength}}</view>
+        </view>
+        <view class="line-detail-content">
+          <view class="line-symbol-detail">
+            <image src="{{item.image}}" mode="widthFix" class="line-detail-image"/>
+          </view>
+          <view class="line-meaning">
+            <view class="meaning-text">{{liuyaoData.LINE_MEANINGS[6 - index].meaning}}</view>
+            <view class="moving-explanation" wx:if="{{item.isMoving}}">
+              <view class="moving-detail">
+                <text class="moving-label">动爻解释：</text>
+                {{item.type === '阳' ? liuyaoData.MOVING_LINE_MEANINGS.yang.interpretation : liuyaoData.MOVING_LINE_MEANINGS.yin.interpretation}}
+              </view>
+              <view class="moving-fortune-detail" wx:if="{{item.detailedFortune}}">
+                <text class="fortune-label">吉凶：</text>
+                <text class="fortune-value {{item.detailedFortune === '大吉' ? 'great-auspicious' : item.detailedFortune === '吉' ? 'auspicious' : item.detailedFortune === '中吉' ? 'neutral-good' : item.detailedFortune === '中平' ? 'neutral' : item.detailedFortune === '小凶' ? 'minor-inauspicious' : item.detailedFortune === '凶' ? 'inauspicious' : 'neutral'}}">
+                  {{item.detailedFortune}}
+                </text>
+              </view>
+              <view class="moving-interpretation" wx:if="{{item.detailedInterpretation}}">
+                <text class="interpretation-label">详细解释：</text>
+                {{item.detailedInterpretation}}
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 综合解读 -->
+    <view class="overall-interpretation">
+      <view class="interpretation-title">综合解读</view>
+      <view class="interpretation-content">
+        <view class="interpretation-section">
+          <view class="section-header">本卦分析</view>
+          <view class="section-text">{{hexagramData.originalHexagram.explanation}}</view>
+        </view>
+
+        <view class="interpretation-section" wx:if="{{hexagramData.movingLineCount > 0}}">
+          <view class="section-header">变卦分析</view>
+          <view class="section-text">{{hexagramData.changedHexagram.explanation}}</view>
+        </view>
+
+        <view class="interpretation-section" wx:if="{{hexagramData.movingLines.length > 0}}">
+          <view class="section-header">动爻分析</view>
+          <view class="section-text">
+            <view class="moving-item" wx:for="{{hexagramData.movingLines}}" wx:for-item="line" wx:key="position">
+              <view class="moving-line-summary">
+                • 第{{line.position}}爻{{line.type === '阳' ? '阳动' : '阴动'}}
+                <text class="moving-fortune-summary" wx:if="{{line.detailedFortune}}">（吉凶：{{line.detailedFortune}}）</text>
+              </view>
+              <view class="moving-line-detail" wx:if="{{line.detailedInterpretation}}">
+                {{line.detailedInterpretation}}
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="interpretation-section fortune-summary">
+          <view class="section-header">运势总结</view>
+          <view class="section-text fortune-text">
+            <view class="fortune-summary-item" wx:for="{{hexagramData.interpretation.split('\\n')}}" wx:key="index" wx:if="{{item}}">
+              {{item}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 日期信息 -->
+    <view class="date-info">
+      <text class="date-label">占卜日期：</text>{{hexagramData.date}}
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="action-btn primary" bindtap="shareFortune">
+      分享卦象
+    </button>
+    <button class="action-btn secondary" bindtap="goHome">
+      返回首页
+    </button>
+  </view>
+</view>

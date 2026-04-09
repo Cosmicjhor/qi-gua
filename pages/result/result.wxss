@@ -1,0 +1,246 @@
+/* 吉凶徽章样式 */
+.fortune-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 16rpx;
+  border-radius: 30rpx;
+  margin-left: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+  font-weight: 600;
+}
+
+.fortune-icon {
+  font-size: 24rpx;
+  margin-right: 8rpx;
+  line-height: 1;
+}
+
+.fortune-name {
+  font-size: 24rpx;
+  color: #ffffff;
+  font-weight: 600;
+  line-height: 1;
+  margin-right: 4rpx;
+}
+
+.fortune-score {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1;
+  font-weight: 500;
+}
+
+/* 吉凶等级颜色定义 */
+.fortune-great-auspicious {
+  background-color: #52c41a !important;
+}
+
+.fortune-auspicious {
+  background-color: #73d13d !important;
+}
+
+.fortune-neutral {
+  background-color: #faad14 !important;
+}
+
+.fortune-minor-inauspicious {
+  background-color: #ffa940 !important;
+}
+
+.fortune-inauspicious {
+  background-color: #ff4d4f !important;
+}
+
+.fortune-great-inauspicious {
+  background-color: #cf1322 !important;
+}
+
+/* 详细信息中的吉凶分析 */
+.fortune-analysis {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  background: #f9f9f9;
+  border-radius: 15rpx;
+  border-left: 4rpx solid #faad14;
+}
+
+.fortune-analysis-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 10rpx;
+}
+
+.fortune-analysis-content {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.6;
+}
+
+/* 各领域运势 */
+.domain-fortunes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15rpx;
+  margin-top: 20rpx;
+}
+
+.domain-item {
+  background: #ffffff;
+  border-radius: 12rpx;
+  padding: 15rpx;
+  border: 1rpx solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.domain-name {
+  font-size: 24rpx;
+  color: #666666;
+  margin-bottom: 8rpx;
+}
+
+.domain-level {
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  margin-bottom: 6rpx;
+}
+
+.domain-advice {
+  font-size: 20rpx;
+  color: #888888;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* 动爻详细解释样式 */
+.moving-detail {
+  margin-bottom: 10rpx;
+}
+
+.moving-fortune-detail {
+  display: flex;
+  align-items: center;
+  margin: 8rpx 0;
+  padding: 8rpx 12rpx;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 8rpx;
+  border-left: 3rpx solid #faad14;
+}
+
+.fortune-label {
+  font-size: 24rpx;
+  color: #666;
+  font-weight: bold;
+  margin-right: 8rpx;
+}
+
+.fortune-value {
+  font-size: 24rpx;
+  font-weight: bold;
+  padding: 2rpx 8rpx;
+  border-radius: 6rpx;
+}
+
+.fortune-value.great-auspicious {
+  color: #52c41a;
+  background: rgba(82, 196, 26, 0.1);
+}
+
+.fortune-value.auspicious {
+  color: #73d13d;
+  background: rgba(115, 209, 61, 0.1);
+}
+
+.fortune-value.neutral-good {
+  color: #faad14;
+  background: rgba(250, 173, 20, 0.1);
+}
+
+.fortune-value.neutral {
+  color: #faad14;
+  background: rgba(250, 173, 20, 0.1);
+}
+
+.fortune-value.minor-inauspicious {
+  color: #ffa940;
+  background: rgba(255, 169, 64, 0.1);
+}
+
+.fortune-value.inauspicious {
+  color: #ff4d4f;
+  background: rgba(255, 77, 79, 0.1);
+}
+
+.moving-interpretation {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.5;
+  margin-top: 10rpx;
+  padding: 10rpx;
+  background: #f9f9f9;
+  border-radius: 8rpx;
+}
+
+.interpretation-label {
+  font-weight: bold;
+  color: #333;
+  margin-right: 8rpx;
+}
+
+/* 动爻分析部分样式 */
+.moving-line-summary {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 6rpx;
+}
+
+.moving-fortune-summary {
+  font-size: 24rpx;
+  color: #faad14;
+  font-weight: bold;
+}
+
+.moving-line-detail {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.5;
+  margin-left: 20rpx;
+  margin-top: 4rpx;
+  padding-left: 10rpx;
+  border-left: 2rpx solid #e0e0e0;
+}
+
+/* 八卦图片样式 */
+.hexagram-images {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+
+.trigram-images {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.trigram-image {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 8rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.upper-trigram {
+  margin-bottom: 5rpx;
+  border: 2rpx solid #52c41a;
+}
+
+.lower-trigram {
+  border: 2rpx solid #faad14;
+}

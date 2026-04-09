@@ -1,0 +1,263 @@
+/* pages/history/history.wxss */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40rpx 30rpx;
+  box-sizing: border-box;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 50rpx;
+}
+
+.title {
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.3);
+  margin-bottom: 16rpx;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 统计区域 */
+.statistics {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+}
+
+.stat-item {
+  text-align: center;
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 8rpx;
+}
+
+.stat-value.best-count {
+  color: #ff4d4f;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.stat-divider {
+  width: 2rpx;
+  height: 60rpx;
+  background: #e0e0e0;
+}
+
+/* 历史记录列表 */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.history-item {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.history-item:active {
+  transform: scale(0.98);
+}
+
+.item-header {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.item-icon {
+  width: 80rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: #ffffff;
+}
+
+.item-info {
+  flex: 1;
+}
+
+.item-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.item-date {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.item-arrow {
+  font-size: 32rpx;
+  color: #cccccc;
+}
+
+.item-content {
+  padding-left: 100rpx;
+}
+
+/* 六爻记录样式 */
+.hexagram-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 20rpx;
+}
+
+.summary-symbol {
+  font-size: 80rpx;
+  line-height: 1;
+}
+
+.summary-details {
+  flex: 1;
+}
+
+.summary-meaning {
+  font-size: 26rpx;
+  color: #666666;
+  margin-bottom: 8rpx;
+}
+
+.summary-moving {
+  font-size: 24rpx;
+  color: #fa8c16;
+}
+
+.moving-label {
+  font-weight: bold;
+}
+
+.moving-count {
+  color: #fa8c16;
+  font-weight: bold;
+}
+
+/* 旧版签文样式 */
+.old-fortune {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.old-type {
+  font-size: 28rpx;
+  font-weight: bold;
+  padding: 6rpx 16rpx;
+  border-radius: 16rpx;
+  align-self: flex-start;
+}
+
+.old-type.daji {
+  color: #ff4d4f;
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+.old-type.zhongji {
+  color: #fa8c16;
+  background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+}
+
+.old-type.xiaoji {
+  color: #faad14;
+  background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+}
+
+.old-type.ping {
+  color: #13c2c2;
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+.old-type.xiong {
+  color: #722ed1;
+  background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+}
+
+.old-text {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.6;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 40rpx;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  margin-top: 20rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #333333;
+  margin-bottom: 12rpx;
+  font-weight: bold;
+}
+
+.empty-tip {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+/* 清空按钮 */
+.clear-btn {
+  width: 80%;
+  height: 88rpx;
+  background: rgba(255, 255, 255, 0.9);
+  color: #ff4d4f;
+  font-size: 32rpx;
+  font-weight: bold;
+  border-radius: 44rpx;
+  border: none;
+  margin: 40rpx auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.clear-btn::after {
+  border: none;
+}
+
+.clear-btn:active {
+  background: rgba(255, 255, 255, 0.8);
+}

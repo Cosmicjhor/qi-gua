@@ -1,0 +1,65 @@
+<!--pages/history/history.wxml-->
+<view class="container">
+  <!-- 标题区域 -->
+  <view class="header">
+    <view class="title">历史记录</view>
+    <view class="subtitle">回顾往昔，感悟人生</view>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="statistics">
+    <view class="stat-item">
+      <view class="stat-value">{{totalCount}}</view>
+      <view class="stat-label">占卜次数</view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <view class="stat-value best-count">{{movingLineCount}}</view>
+      <view class="stat-label">动爻总数</view>
+    </view>
+  </view>
+
+  <!-- 历史记录列表 -->
+  <view class="history-list" wx:if="{{historyList.length > 0}}">
+    <view class="history-item" wx:for="{{historyList}}" wx:key="timestamp" bindtap="viewDetail" data-item="{{item}}">
+      <view class="item-header">
+        <view class="item-icon">{{item.type === '六爻' ? '☯' : '📜'}}</view>
+        <view class="item-info">
+          <view class="item-name">{{item.type === '六爻' ? item.hexagramData.originalHexagram.name : item.title}}</view>
+          <view class="item-date">{{item.date}}</view>
+        </view>
+        <view class="item-arrow">></view>
+      </view>
+      <view class="item-content" wx:if="{{item.type === '六爻'}}">
+        <view class="hexagram-summary">
+          <view class="summary-symbol">{{item.hexagramData.originalHexagram.symbol}}</view>
+          <view class="summary-details">
+            <view class="summary-meaning">{{item.hexagramData.originalHexagram.meaning}}</view>
+            <view class="summary-moving" wx:if="{{item.hexagramData.movingLineCount > 0}}">
+              <text class="moving-label">动爻：</text>
+              <text class="moving-count">{{item.hexagramData.movingLineCount}}个</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="item-content" wx:else>
+        <view class="old-fortune">
+          <view class="old-type {{item.type}}">{{item.type}}</view>
+          <view class="old-text">{{item.content}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{historyList.length === 0}}">
+    <view class="empty-icon">☯</view>
+    <view class="empty-text">暂无占卜记录</view>
+    <view class="empty-tip">点击下方按钮开始占卜吧</view>
+  </view>
+
+  <!-- 清空按钮 -->
+  <button class="clear-btn" wx:if="{{historyList.length > 0}}" bindtap="clearHistory">
+    清空历史记录
+  </button>
+</view>

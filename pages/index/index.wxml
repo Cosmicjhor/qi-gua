@@ -1,0 +1,125 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 标题区域 -->
+  <view class="header">
+    <view class="title">六爻占卜</view>
+    <view class="subtitle">摇钱取卦，知晓天机</view>
+    <view class="algorithm-switch" bindtap="toggleAlgorithm">
+      <view class="switch-label">算法:</view>
+      <view class="switch-option {{useNewAlgorithm ? 'active' : ''}}">农历计算</view>
+      <view class="switch-option {{!useNewAlgorithm ? 'active' : ''}}">摇钱取卦</view>
+    </view>
+  </view>
+
+  <!-- 六爻摇签容器 -->
+  <view class="fortune-container">
+    <!-- 摇卦动画区域 -->
+    <view class="shaking-container" wx:if="{{isShaking}}">
+      <!-- 爻位显示区域（从下至上） -->
+      <view class="lines-animation-container">
+        <view class="lines-animation-title">正在摇卦：第{{shakingPhase}}爻</view>
+        <view class="lines-animation">
+          <!-- 已摇出的爻位显示 -->
+          <view class="line-animation-item {{item.isShaking ? 'shaking' : ''}} {{item.isCompleted ? 'completed' : ''}}" 
+                wx:for="{{shakingLines}}" wx:key="index" wx:for-index="i" wx:for-item="item">
+            <view class="line-animation-position">{{item.position || (6 - i)}}</view>
+            <view class="line-animation-symbol">
+              <image src="{{item.image}}" mode="widthFix" class="line-animation-image {{item.isMoving ? 'moving' : ''}}"/>
+              <view class="line-animation-moving" wx:if="{{item.isMoving}}">动</view>
+            </view>
+            <view class="line-animation-strength">{{item.strength}}</view>
+          </view>
+          
+          <!-- 正在摇的爻位高亮显示 -->
+          <view class="current-shaking-line" wx:if="{{shakingPhase > 0 && shakingPhase <= 6}}">
+            <view class="shaking-highlight">正在摇第{{shakingPhase}}爻</view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 钱币动画 -->
+      <view class="coin-animation-container">
+        <view class="coin-animation-title">摇钱取卦</view>
+        <view class="coins-animation">
+          <view class="coin-animation coin-1 {{shakingPhase}}"></view>
+          <view class="coin-animation coin-2 {{shakingPhase}}"></view>
+          <view class="coin-animation coin-3 {{shakingPhase}}"></view>
+        </view>
+        <view class="coin-shake-text">投掷三枚钱币...</view>
+      </view>
+    </view>
+
+    <!-- 卦象展示区域 -->
+    <view class="hexagram-display" wx:if="{{showResult}}">
+      <!-- 本卦 -->
+      <view class="hexagram-section original">
+        <view class="section-title">本卦</view>
+        <view class="hexagram-images" wx:if="{{hexagramData.originalHexagram.upperImage}}">
+          <view class="trigram-images">
+            <image src="{{hexagramData.originalHexagram.upperImage}}" mode="widthFix" class="trigram-image upper-trigram"/>
+            <image src="{{hexagramData.originalHexagram.lowerImage}}" mode="widthFix" class="trigram-image lower-trigram"/>
+          </view>
+        </view>
+        <view class="hexagram-symbol">{{hexagramData.originalHexagram.symbol}}</view>
+        <view class="hexagram-name">{{hexagramData.originalHexagram.name}}</view>
+        <view class="hexagram-meaning">{{hexagramData.originalHexagram.meaning}}</view>
+      </view>
+
+      <!-- 动爻指示 -->
+      <view class="moving-indicator" wx:if="{{hexagramData.movingLineCount > 0}}">
+        <view class="indicator-icon">↓</view>
+        <view class="indicator-text">{{hexagramData.movingLineCount}}个动爻</view>
+      </view>
+
+      <!-- 变卦 -->
+      <view class="hexagram-section changed" wx:if="{{hexagramData.movingLineCount > 0}}">
+        <view class="section-title">变卦</view>
+        <view class="hexagram-images" wx:if="{{hexagramData.changedHexagram.upperImage}}">
+          <view class="trigram-images">
+            <image src="{{hexagramData.changedHexagram.upperImage}}" mode="widthFix" class="trigram-image upper-trigram"/>
+            <image src="{{hexagramData.changedHexagram.lowerImage}}" mode="widthFix" class="trigram-image lower-trigram"/>
+          </view>
+        </view>
+        <view class="hexagram-symbol">{{hexagramData.changedHexagram.symbol}}</view>
+        <view class="hexagram-name">{{hexagramData.changedHexagram.name}}</view>
+        <view class="hexagram-meaning">{{hexagramData.changedHexagram.meaning}}</view>
+      </view>
+
+    <!-- 爻位展示 -->
+    <view class="lines-display">
+      <view class="line-item" wx:for="{{hexagramData.lines}}" wx:key="index">
+        <view class="line-position">{{item.position || (6 - index)}}</view>
+        <view class="line-symbol {{item.isMoving ? 'moving' : ''}}">
+          <image src="{{item.image}}" mode="widthFix" class="line-image"/>
+          <view class="moving-mark" wx:if="{{item.isMoving}}">动</view>
+        </view>
+        <view class="line-strength">{{item.strength}}</view>
+      </view>
+    </view>
+
+      <!-- 今日已占卜提示 -->
+      <view class="today-tip">
+        <text class="tip-icon">✓</text>
+        <text class="tip-text">今日已占卜（同一天卦象相同）</text>
+      </view>
+    </view>
+
+    <!-- 祈福文字 -->
+    <view class="blessing" wx:if="{{!showResult && !isShaking}}">
+      <text>诚心占卜，摇钱取卦</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="fortune-btn {{isShaking ? 'shaking' : ''}}" bindtap="shakeFortune" disabled="{{isShaking}}">
+      <text wx:if="{{!isShaking}}">{{showResult ? '再次占卜' : '开始占卜'}}</text>
+      <text wx:else>摇钱中...</text>
+    </button>
+  </view>
+
+  <!-- 查看详情按钮 -->
+  <view class="detail-buttons" wx:if="{{showResult}}">
+    <button class="detail-btn" bindtap="viewDetail">查看详细解读</button>
+  </view>
+</view>

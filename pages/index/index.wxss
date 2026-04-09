@@ -1,0 +1,754 @@
+/* pages/index/index.wxss */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40rpx 30rpx;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 60rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  font-size: 64rpx;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.3);
+  margin-bottom: 20rpx;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 算法切换样式 */
+.algorithm-switch {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50rpx;
+  padding: 12rpx 20rpx;
+  backdrop-filter: blur(10rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.switch-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.9);
+  margin-right: 20rpx;
+  font-weight: 500;
+}
+
+.switch-option {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 8rpx 20rpx;
+  border-radius: 30rpx;
+  margin: 0 8rpx;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.switch-option.active {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+.fortune-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 60rpx;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* 摇卦动画区域 */
+.shaking-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 60rpx;
+  animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 爻位动画容器 */
+.lines-animation-container {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+}
+
+.lines-animation-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #667eea;
+  text-align: center;
+  margin-bottom: 30rpx;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+.lines-animation {
+  display: flex;
+  flex-direction: column-reverse; /* 从下到上显示 */
+  gap: 15rpx;
+}
+
+.line-animation-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 20rpx;
+  background: #f8f9fa;
+  border-radius: 15rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+  opacity: 0.6;
+}
+
+.line-animation-item.shaking {
+  animation: lineShaking 0.8s ease infinite;
+  opacity: 1;
+  border-color: #667eea;
+  background: rgba(102, 126, 234, 0.1);
+}
+
+.line-animation-item.completed {
+  opacity: 1;
+  border-color: #52c41a;
+  background: rgba(82, 196, 26, 0.1);
+  animation: lineCompleted 0.5s ease;
+}
+
+@keyframes lineShaking {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-8rpx);
+  }
+  75% {
+    transform: translateX(8rpx);
+  }
+}
+
+@keyframes lineCompleted {
+  0% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.line-animation-position {
+  width: 60rpx;
+  height: 60rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: bold;
+  box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+.line-animation-symbol {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60rpx;
+}
+
+.line-animation-image {
+  height: 45rpx;
+  width: auto;
+  transition: all 0.3s ease;
+}
+
+.line-animation-image.moving {
+  filter: brightness(1.2) saturate(1.5);
+  animation: movingGlow 1.5s ease infinite;
+}
+
+@keyframes movingGlow {
+  0%, 100% {
+    filter: brightness(1.2) saturate(1.5);
+  }
+  50% {
+    filter: brightness(1.4) saturate(1.8);
+  }
+}
+
+.line-animation-moving {
+  position: absolute;
+  top: -12rpx;
+  right: 20rpx;
+  font-size: 22rpx;
+  color: #fa8c16;
+  font-weight: bold;
+  background: #fff7e6;
+  padding: 4rpx 10rpx;
+  border-radius: 10rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.1);
+}
+
+.line-animation-strength {
+  font-size: 26rpx;
+  color: #666666;
+  min-width: 100rpx;
+  text-align: right;
+  font-weight: 500;
+}
+
+.current-shaking-line {
+  margin-top: 20rpx;
+  text-align: center;
+}
+
+.shaking-highlight {
+  display: inline-block;
+  padding: 12rpx 24rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 25rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  animation: pulseHighlight 1s ease infinite;
+}
+
+@keyframes pulseHighlight {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 6rpx 18rpx rgba(102, 126, 234, 0.6);
+  }
+}
+
+/* 钱币动画容器 */
+.coin-animation-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  width: 100%;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+}
+
+.coin-animation-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 30rpx;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+.coins-animation {
+  display: flex;
+  gap: 40rpx;
+  margin-bottom: 30rpx;
+}
+
+.coin-animation {
+  width: 120rpx;
+  height: 120rpx;
+  background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  color: #8b4513;
+  font-weight: bold;
+  box-shadow: 0 8rpx 16rpx rgba(0, 0, 0, 0.3);
+  position: relative;
+  animation: coinRotate 2s linear infinite;
+}
+
+.coin-animation::before {
+  content: '方孔';
+  position: absolute;
+  width: 30rpx;
+  height: 30rpx;
+  background: #fff;
+  border-radius: 5rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16rpx;
+  color: #8b4513;
+}
+
+@keyframes coinRotate {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+.coin-shake-text {
+  font-size: 28rpx;
+  color: #666666;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
+  animation: textFade 1.5s ease infinite;
+}
+
+@keyframes textFade {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.coins {
+  display: flex;
+  gap: 40rpx;
+  margin-bottom: 30rpx;
+}
+
+.coin {
+  width: 120rpx;
+  height: 120rpx;
+  background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  color: #8b4513;
+  font-weight: bold;
+  box-shadow: 0 8rpx 16rpx rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.coin::before {
+  content: '方孔';
+  position: absolute;
+  width: 30rpx;
+  height: 30rpx;
+  background: #fff;
+  border-radius: 5rpx;
+}
+
+.coin-1 {
+  animation: shake1 0.5s ease-in-out;
+}
+
+.coin-2 {
+  animation: shake2 0.5s ease-in-out 0.1s;
+}
+
+.coin-3 {
+  animation: shake3 0.5s ease-in-out 0.2s;
+}
+
+@keyframes shake1 {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(15deg) translateY(-20rpx); }
+  75% { transform: rotate(-15deg) translateY(-20rpx); }
+}
+
+@keyframes shake2 {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-15deg) translateY(-20rpx); }
+  75% { transform: rotate(15deg) translateY(-20rpx); }
+}
+
+@keyframes shake3 {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(10deg) translateY(-15rpx); }
+  75% { transform: rotate(-10deg) translateY(-15rpx); }
+}
+
+.shake-text {
+  font-size: 28rpx;
+  color: #ffffff;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.3);
+}
+
+/* 卦象展示区域 */
+.hexagram-display {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 30rpx;
+  padding: 40rpx 30rpx;
+  box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.2);
+  animation: hexagramReveal 0.8s ease;
+  transform-origin: top center;
+}
+
+@keyframes hexagramReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(40rpx) scale(0.95);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateY(0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hexagram-section {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.hexagram-section.original {
+  border-bottom: 2rpx solid #f0f0f0;
+  padding-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 20rpx;
+}
+
+.hexagram-symbol {
+  font-size: 120rpx;
+  margin-bottom: 20rpx;
+  line-height: 1;
+}
+
+.hexagram-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 10rpx;
+}
+
+.hexagram-meaning {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.6;
+}
+
+/* 动爻指示 */
+.moving-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15rpx;
+  margin: 30rpx 0;
+  padding: 20rpx;
+  background: linear-gradient(135deg, #fff7e6 0%, #ffe7ba 100%);
+  border-radius: 20rpx;
+}
+
+.indicator-icon {
+  font-size: 48rpx;
+  color: #fa8c16;
+}
+
+.indicator-text {
+  font-size: 28rpx;
+  color: #fa8c16;
+  font-weight: bold;
+}
+
+/* 爻位展示 */
+.lines-display {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+  margin-top: 30rpx;
+  padding-top: 30rpx;
+  border-top: 2rpx solid #f0f0f0;
+}
+
+.line-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 15rpx;
+  background: #fafafa;
+  border-radius: 15rpx;
+}
+
+.line-position {
+  width: 60rpx;
+  height: 60rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.line-symbol {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60rpx;
+}
+
+.line-image {
+  height: 40rpx;
+  width: auto;
+}
+
+.line-symbol.moving .line-image {
+  filter: brightness(1.2) saturate(1.5);
+}
+
+.moving-mark {
+  position: absolute;
+  top: -10rpx;
+  right: 20rpx;
+  font-size: 20rpx;
+  color: #fa8c16;
+  font-weight: bold;
+  background: #fff7e6;
+  padding: 4rpx 8rpx;
+  border-radius: 10rpx;
+}
+
+.line-strength {
+  font-size: 24rpx;
+  color: #999999;
+  min-width: 80rpx;
+  text-align: right;
+}
+
+/* 今日已占卜提示 */
+.today-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  margin-top: 30rpx;
+  padding: 15rpx 30rpx;
+  background: rgba(76, 175, 80, 0.2);
+  border-radius: 30rpx;
+  backdrop-filter: blur(10rpx);
+}
+
+.tip-icon {
+  font-size: 28rpx;
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: #ffffff;
+}
+
+/* 祈福文字 */
+.blessing {
+  font-size: 32rpx;
+  color: #ffffff;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+  letter-spacing: 4rpx;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 20rpx;
+}
+
+.fortune-btn {
+  width: 80%;
+  height: 100rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  font-size: 36rpx;
+  font-weight: bold;
+  border-radius: 50rpx;
+  border: none;
+  box-shadow: 0 8rpx 20rpx rgba(102, 126, 234, 0.4);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.fortune-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  animation: btnShine 3s ease infinite;
+}
+
+@keyframes btnShine {
+  0% {
+    left: -100%;
+  }
+  50%, 100% {
+    left: 100%;
+  }
+}
+
+.fortune-btn::after {
+  border: none;
+}
+
+.fortune-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.4);
+}
+
+/* 八卦图片样式 */
+.hexagram-images {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+
+.trigram-images {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.trigram-image {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 8rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.1);
+}
+
+.upper-trigram {
+  margin-bottom: 5rpx;
+  border: 2rpx solid #52c41a;
+}
+
+.lower-trigram {
+  border: 2rpx solid #faad14;
+}
+
+.fortune-btn.shaking {
+  opacity: 0.7;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+/* 详情按钮 */
+.detail-buttons {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.detail-btn {
+  width: 80%;
+  height: 88rpx;
+  background: rgba(255, 255, 255, 0.9);
+  color: #667eea;
+  font-size: 32rpx;
+  font-weight: bold;
+  border-radius: 44rpx;
+  border: none;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.detail-btn::after {
+  border: none;
+}
+
+.detail-btn:active {
+  background: rgba(255, 255, 255, 0.8);
+}
+
